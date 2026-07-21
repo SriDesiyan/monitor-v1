@@ -1,0 +1,83 @@
+# app_config.yaml - Restaurant CCTV Analytics Pipeline Configuration
+# NOTE: All paths are absolute to work on the RK3588 hardware regardless of CWD.
+
+video:
+  path: "/home/ubuntu/voyager-sdk/Monitor-1-COE/coe-intern-main/Hotet_Test_A.mp4"
+  start_time: 0.0
+  end_time: 0.0
+  frame_step: 1
+  fps: 25.0
+  out_width: 1280
+  out_height: 720
+  out_path: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/demo_videos/output_validation.mp4"
+
+tables:
+  config_path: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/configs/tables.json"
+  calibrate: false
+  calibrate_frame: 0
+  calibrate_method: "aruco"       # "aruco" or "yolo"
+  aruco_dict: "DICT_4X4_50"
+  aruco_scale: 5.0
+  auto_roi: false
+  roi_refresh_interval: 300.0
+
+tracker:
+  confidence_threshold: 0.35
+  iou_threshold: 0.45
+  algorithm: "oc-sort"            # "oc-sort", "bytetrack", or "tracktrack"
+
+reid:
+  similarity_threshold: 0.85
+  timeout_sec: 900.0
+  grace_period: 300.0             # customer session absence grace period
+
+occupancy:
+  dwell_threshold: 75             # frames before customer is confirmed
+  grace_period: 250               # frames tolerance before customer is cleared
+  temporal_vote_frames: 10        # frames for stable occupancy voting
+  blob_multiplier: 1.5            # bbox area multiplier for double occupants
+  spatial_tolerance_px: 15.0      # pixels margin outside table ROI
+  min_visibility_frames: 3
+
+fsm:
+  warm_up_period_seconds: 5.0
+  occupancy_validation_seconds: 1.0
+  gesture_validation_window_seconds: 3.0
+  gesture_acceptance_ratio: 0.65
+  gesture_dropout_tolerance_seconds: 1.5
+  waiter_engagement_seconds: 3.0
+  food_served_banner_seconds: 8.0
+  food_served_confirmation_seconds: 0.5
+  food_served_hand_to_table_max_px: 400.0
+  food_served_min_confidence: 0.45
+  customer_exit_timeout_seconds: 8.0
+  waiting_for_food_timeout_minutes: 40.0
+  customer_idle_timeout_minutes: 30.0
+  dirty_table_timeout_minutes: 30.0
+  dirty_table_min_seconds: 10.0
+  clean_validation_seconds: 5.0
+  waiter_max_table_distance_px: 600.0
+
+waiter_classification:
+  waiter_lock_threshold: 6
+  waiter_hit_increment: 3
+  waiter_unlock_streak: 8
+  similarity_threshold: 0.80
+  uniform_hsv:
+    upper_v: 175
+    upper_s: 65
+    lower_v: 85
+    white_ratio_thresh: 0.20
+    black_ratio_thresh: 0.40
+
+database:
+  analytics_db: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/databases/restaurant_analytics.db"
+  waiter_db: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/databases/waiter_logs.db"
+  serving_db: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/databases/serving_logs.db"
+
+reports:
+  occupancy_csv: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/reports/occupancy_log.csv"
+  waiter_csv: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/reports/waiter_metrics.csv"
+  serving_csv: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/reports/serving_events.csv"
+  cleanliness_csv: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/reports/cleanliness_log.csv"
+  summary_json: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/reports/summary.json"

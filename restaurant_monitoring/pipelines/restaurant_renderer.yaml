@@ -1,0 +1,10 @@
+# restaurant_renderer.yaml - Visual Renderer configurations
+renderer:
+  enable_hud: true
+  text_font: "FONT_HERSHEY_SIMPLEX"
+  text_scale: 0.46
+  text_thickness: 2
+  table_opacity: 0.25
+  border_thickness: 2
+  card_w: 210
+  card_h: 116

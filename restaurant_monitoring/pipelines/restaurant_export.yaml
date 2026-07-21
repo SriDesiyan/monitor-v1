@@ -1,0 +1,7 @@
+# restaurant_export.yaml - Reporting Export Configurations
+reports:
+  occupancy_csv: "restaurant_monitoring/outputs/reports/occupancy_log.csv"
+  waiter_csv: "restaurant_monitoring/outputs/reports/waiter_metrics.csv"
+  serving_csv: "restaurant_monitoring/outputs/reports/serving_events.csv"
+  cleanliness_csv: "restaurant_monitoring/outputs/reports/cleanliness_log.csv"
+  summary_json: "restaurant_monitoring/outputs/reports/summary.json"

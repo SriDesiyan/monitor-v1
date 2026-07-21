@@ -1,0 +1,11 @@
+# Virtual environment
+.venv/
+${HOME}/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# System files
+.DS_Store
+Thumbs.db

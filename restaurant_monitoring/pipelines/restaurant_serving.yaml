@@ -1,0 +1,9 @@
+# restaurant_serving.yaml - Waiter Serving and Gesture Detection Configurations
+serving:
+  confidence_threshold: 0.50
+  order_taking_wrist_distance_px: 80.0
+  wrist_hsv_crop_radius_px: 45
+  keypoint_confidence_threshold: 0.25
+  proximity_food_distance_px: 80.0
+  hand_color_white_threshold: 0.18
+  hand_color_dark_threshold: 0.18

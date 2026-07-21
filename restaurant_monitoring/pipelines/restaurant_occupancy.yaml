@@ -1,0 +1,8 @@
+# restaurant_occupancy.yaml - Table Occupancy Matching Configurations
+occupancy:
+  dwell_threshold: 75             # frames before customer is confirmed
+  grace_period: 250               # frames tolerance before customer is cleared
+  temporal_vote_frames: 10        # frames for stable occupancy voting
+  blob_multiplier: 1.5            # bbox area multiplier for double occupants
+  spatial_tolerance_px: 15.0      # pixels margin outside table ROI
+  min_visibility_frames: 3

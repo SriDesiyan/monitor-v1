@@ -1,0 +1,5 @@
+# restaurant_database.yaml - SQL/CSV Database Configurations
+database:
+  analytics_db: "restaurant_monitoring/outputs/databases/restaurant_analytics.db"
+  waiter_db: "restaurant_monitoring/outputs/databases/waiter_logs.db"
+  serving_db: "restaurant_monitoring/outputs/databases/serving_logs.db"
