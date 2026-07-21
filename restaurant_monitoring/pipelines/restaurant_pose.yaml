@@ -79,6 +79,7 @@ models:
     input_color_format: RGB
     num_classes: 80
     dataset: CocoDataset-COCO2017
+    aipu_cores: 1
 
   oc_sort:
     model_type: CLASSICAL_CV
@@ -97,6 +98,7 @@ models:
     input_color_format: RGB
     num_classes: 1
     dataset: CocoDataset-keypoint-COCO2017
+    aipu_cores: 1
 
 datasets:
   CocoDataset-COCO2017:

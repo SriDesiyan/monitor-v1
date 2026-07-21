@@ -34,8 +34,9 @@ def _resolve_paths(cfg_dict, root_path):
             if not os.path.isabs(val):
                 if val.startswith("restaurant_monitoring/") or val.startswith("coe-intern-main/"):
                     cfg_dict[key] = str((root_path.parent / val).resolve())
-                elif any(folder in val for folder in ["outputs/", "configs/"]):
+                else:
                     cfg_dict[key] = str((root_path / val).resolve())
 
 # Initialize config automatically
 load_config()
+

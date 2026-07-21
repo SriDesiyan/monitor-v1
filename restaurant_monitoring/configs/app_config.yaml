@@ -1,18 +1,17 @@
 # app_config.yaml - Restaurant CCTV Analytics Pipeline Configuration
-# NOTE: All paths are absolute to work on the RK3588 hardware regardless of CWD.
 
 video:
-  path: "/home/ubuntu/voyager-sdk/Monitor-1-COE/coe-intern-main/Hotet_Test_A.mp4"
+  path: "coe-intern-main/Hotet_Test_A.mp4"
   start_time: 0.0
   end_time: 0.0
   frame_step: 1
   fps: 25.0
   out_width: 1280
   out_height: 720
-  out_path: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/demo_videos/output_validation.mp4"
+  out_path: "outputs/demo_videos/output_validation.mp4"
 
 tables:
-  config_path: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/configs/tables.json"
+  config_path: "configs/tables.json"
   calibrate: false
   calibrate_frame: 0
   calibrate_method: "aruco"       # "aruco" or "yolo"
@@ -71,13 +70,14 @@ waiter_classification:
     black_ratio_thresh: 0.40
 
 database:
-  analytics_db: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/databases/restaurant_analytics.db"
-  waiter_db: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/databases/waiter_logs.db"
-  serving_db: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/databases/serving_logs.db"
+  analytics_db: "outputs/databases/restaurant_analytics.db"
+  waiter_db: "outputs/databases/waiter_logs.db"
+  serving_db: "outputs/databases/serving_logs.db"
 
 reports:
-  occupancy_csv: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/reports/occupancy_log.csv"
-  waiter_csv: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/reports/waiter_metrics.csv"
-  serving_csv: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/reports/serving_events.csv"
-  cleanliness_csv: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/reports/cleanliness_log.csv"
-  summary_json: "/home/ubuntu/voyager-sdk/Monitor-1-COE/restaurant_monitoring/outputs/reports/summary.json"
+  occupancy_csv: "outputs/reports/occupancy_log.csv"
+  waiter_csv: "outputs/reports/waiter_metrics.csv"
+  serving_csv: "outputs/reports/serving_events.csv"
+  cleanliness_csv: "outputs/reports/cleanliness_log.csv"
+  summary_json: "outputs/reports/summary.json"
+

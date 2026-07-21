@@ -197,12 +197,27 @@ def main():
     person_directory = {}               # track_id -> Person
 
     # Start Inference Stream
-    pipeline_yaml = str(project_root / "pipelines" / "restaurant_full_pipeline.yaml")
+    pipeline_yaml_path = (project_root / "pipelines" / "restaurant_full_pipeline.yaml").resolve()
+    
+    # Register pipeline YAML & compiler TOML into $AXELERA_FRAMEWORK/ax_models/ for deploy.py compliance
+    import shutil
+    axelera_fw = os.environ.get("AXELERA_FRAMEWORK", "/home/ubuntu/voyager-sdk")
+    sdk_models_dir = Path(axelera_fw) / "ax_models" / "restaurant"
+    sdk_models_dir.mkdir(parents=True, exist_ok=True)
+    
+    sdk_dest_yaml = sdk_models_dir / "restaurant_full_pipeline.yaml"
+    shutil.copy(pipeline_yaml_path, sdk_dest_yaml)
+    
+    toml_src = (project_root / "models" / "yolov8s.toml").resolve()
+    if toml_src.exists():
+        shutil.copy(toml_src, sdk_models_dir / "yolov8s.toml")
+        shutil.copy(toml_src, (project_root / "pipelines" / "yolov8s.toml").resolve())
+
     video_source = str(Path(cfg["video"]["path"]).resolve())
     
-    print(f"Creating InferenceStream from pipeline YAML: {pipeline_yaml}")
+    print(f"Creating InferenceStream from pipeline YAML: {pipeline_yaml_path}")
     stream = create_inference_stream(
-        network=pipeline_yaml,
+        network="restaurant/restaurant_full_pipeline.yaml" if sdk_dest_yaml.exists() else str(pipeline_yaml_path),
         sources=[video_source],
         pipe_type='gst' if args.hardware else 'torch'
     )
