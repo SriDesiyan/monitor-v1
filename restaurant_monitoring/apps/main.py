@@ -3,6 +3,8 @@
 Restaurant CCTV Analytics Pipeline — Main Orchestrator using Axelera Voyager SDK.
 """
 import sys
+import os
+import shutil
 import argparse
 import time
 import re
@@ -198,26 +200,29 @@ def main():
 
     # Start Inference Stream
     pipeline_yaml_path = (project_root / "pipelines" / "restaurant_full_pipeline.yaml").resolve()
-    
-    # Register pipeline YAML & compiler TOML into $AXELERA_FRAMEWORK/ax_models/ for deploy.py compliance
-    import shutil
+
+    # Register pipeline YAML & compiler TOML into $AXELERA_FRAMEWORK/ax_models/restaurant/
+    # so that deploy.py accepts it as a valid SDK network reference
     axelera_fw = os.environ.get("AXELERA_FRAMEWORK", "/home/ubuntu/voyager-sdk")
     sdk_models_dir = Path(axelera_fw) / "ax_models" / "restaurant"
     sdk_models_dir.mkdir(parents=True, exist_ok=True)
-    
+
     sdk_dest_yaml = sdk_models_dir / "restaurant_full_pipeline.yaml"
-    shutil.copy(pipeline_yaml_path, sdk_dest_yaml)
-    
+    shutil.copy(str(pipeline_yaml_path), str(sdk_dest_yaml))
+    print(f"[SDK] Pipeline registered at: {sdk_dest_yaml}")
+
     toml_src = (project_root / "models" / "yolov8s.toml").resolve()
     if toml_src.exists():
-        shutil.copy(toml_src, sdk_models_dir / "yolov8s.toml")
-        shutil.copy(toml_src, (project_root / "pipelines" / "yolov8s.toml").resolve())
+        shutil.copy(str(toml_src), str(sdk_models_dir / "yolov8s.toml"))
+        shutil.copy(str(toml_src), str((project_root / "pipelines" / "yolov8s.toml").resolve()))
+        print(f"[SDK] Compiler TOML registered at: {sdk_models_dir / 'yolov8s.toml'}")
 
     video_source = str(Path(cfg["video"]["path"]).resolve())
-    
-    print(f"Creating InferenceStream from pipeline YAML: {pipeline_yaml_path}")
+
+    network_ref = "restaurant/restaurant_full_pipeline.yaml"
+    print(f"[SDK] InferenceStream network reference: {network_ref}")
     stream = create_inference_stream(
-        network="restaurant/restaurant_full_pipeline.yaml" if sdk_dest_yaml.exists() else str(pipeline_yaml_path),
+        network=network_ref,
         sources=[video_source],
         pipe_type='gst' if args.hardware else 'torch'
     )
