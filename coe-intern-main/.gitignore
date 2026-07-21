@@ -1,0 +1,37 @@
+# Python cache and bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+.Python
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Virtual environments (Not pushed to git as they are system-specific)
+.venv/
+venv/
+ENV/
+env/
+
+# IDE configurations
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Temporary and backup files (excluding logs)
+*.tmp
+*.bak
+*.cache
+*.sqlite-journal
+*.db-wal
+*.db-shm
+
+# Databases, videos, logs, and weights are unignored so they can be added to git
+
