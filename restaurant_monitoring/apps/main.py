@@ -862,6 +862,7 @@ def main():
     print(f"{'='*60}")
     
     summary = {
+        "total_frames_processed": processed_frames_count,
         "total_customers": 0,
         "total_waiters": 0,
         "occupied_tables_count": 0,
@@ -983,6 +984,11 @@ def main():
     else:
         summary["average_cleaning_duration_seconds"] = 0.0
 
+    total_processing_time = time.time() - start_processing_time
+    avg_fps = processed_frames_count / total_processing_time if total_processing_time > 0 else 0
+    summary["processing_time_seconds"] = round(total_processing_time, 2)
+    summary["average_fps"] = round(avg_fps, 2)
+
     try:
         summary_path = Path(cfg["reports"]["summary_json"]).resolve()
         summary_path.parent.mkdir(parents=True, exist_ok=True)
@@ -992,8 +998,6 @@ def main():
     except Exception as e:
         print(f"✗ Failed to write summary.json: {e}")
 
-    total_processing_time = time.time() - start_processing_time
-    avg_fps = processed_frames_count / total_processing_time if total_processing_time > 0 else 0
     print(f"\nProcessed Frames      : {processed_frames_count}")
     print(f"Total Processing Time : {total_processing_time:.2f} seconds")
     print(f"Average FPS           : {avg_fps:.2f}")
