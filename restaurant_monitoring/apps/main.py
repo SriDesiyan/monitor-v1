@@ -120,6 +120,12 @@ def has_refined_waiter_uniform(crop, hsv_cfg) -> bool:
 
 
 def main():
+    os.environ["PYTHONIOENCODING"] = "utf-8"
+    if hasattr(sys.stdout, 'reconfigure'):
+        try:
+            sys.stdout.reconfigure(encoding='utf-8')
+        except Exception:
+            pass
     parser = argparse.ArgumentParser(description="Restaurant CCTV Table Monitoring Native Voyager SDK Application")
     parser.add_argument("--config", type=Path, default=project_root / "configs" / "app_config.yaml")
     parser.add_argument("--hardware", action="store_true", help="Run on Metis AIPU using GStreamer backend")
@@ -203,7 +209,11 @@ def main():
 
     # Register pipeline YAML & compiler TOML into $AXELERA_FRAMEWORK/ax_models/restaurant/
     # so that deploy.py accepts it as a valid SDK network reference
-    axelera_fw = os.environ.get("AXELERA_FRAMEWORK", "/home/ubuntu/voyager-sdk")
+    default_fw_path = str(sdk_root.resolve()) if sdk_root.exists() else str((project_root.parent / "voyager-sdk-latest" / "voyager-sdk-latest").resolve())
+    axelera_fw = os.environ.get("AXELERA_FRAMEWORK", default_fw_path)
+    os.environ["AXELERA_FRAMEWORK"] = axelera_fw
+
+    (project_root / "weights").mkdir(parents=True, exist_ok=True)
     sdk_models_dir = Path(axelera_fw) / "ax_models" / "restaurant"
     sdk_models_dir.mkdir(parents=True, exist_ok=True)
 
@@ -217,7 +227,14 @@ def main():
         shutil.copy(str(toml_src), str((project_root / "pipelines" / "yolov8s.toml").resolve()))
         print(f"[SDK] Compiler TOML registered at: {sdk_models_dir / 'yolov8s.toml'}")
 
-    video_source = str(Path(cfg["video"]["path"]).resolve())
+    video_setting = cfg["video"]["path"]
+    video_file = Path(video_setting)
+    if not video_file.exists():
+        if (project_root / video_setting).exists():
+            video_file = project_root / video_setting
+        elif (project_root.parent / video_setting).exists():
+            video_file = project_root.parent / video_setting
+    video_source = str(video_file.resolve())
 
     network_ref = "restaurant/restaurant_full_pipeline.yaml"
     print(f"[SDK] InferenceStream network reference: {network_ref}")
@@ -226,6 +243,7 @@ def main():
         sources=[video_source],
         pipe_type='gst' if args.hardware else 'torch'
     )
+    stream.timeout = 120.0
 
     cap_props = stream.sources[0] if hasattr(stream, 'sources') and len(stream.sources) > 0 else None
     

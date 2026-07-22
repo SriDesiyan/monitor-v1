@@ -1,0 +1,170 @@
+Cityscapes:
+  description: Cityscapes dataset for semantic segmentation (in-house adapter, no
+    mmsegmentation dependency)
+  download_hint: "Cityscapes is research/non-commercial. Register at\nhttps://www.cityscapes-dataset.com\
+    \ and download:\n  - gtFine_val.zip\n  - leftImg8bit_val.zip\nPlace them under\
+    \ ./data/cityscapes/ and extract in place so the\nlayout becomes:\n  data/cityscapes/gtFine/val/<city>/...\n\
+    \  data/cityscapes/leftImg8bit/val/<city>/...\n"
+  splits:
+    val:
+    - check_files:
+      - gtFine/val/frankfurt/frankfurt_000000_001016_gtFine_labelIds.png
+      - gtFine/val/lindau/lindau_000000_000019_gtFine_labelIds.png
+      drop_dirs: 0
+      file: gtFine_val.zip
+    - check_files:
+      - leftImg8bit/val/frankfurt/frankfurt_000000_001016_leftImg8bit.png
+      - leftImg8bit/val/lindau/lindau_000000_000019_leftImg8bit.png
+      drop_dirs: 0
+      file: leftImg8bit_val.zip
+DOTAv1DetectionOBBDataset:
+  description: DOTAv1 for oriented bounding box (OBB) detection
+  download_hint: "Download and setup DOTA-v1.0 dataset (run from voyager-sdk directory):\n\
+    \nwget https://github.com/ultralytics/assets/releases/download/v0.0.0/DOTAv1.zip\
+    \ && \\\nmkdir -p data/detection_obb && \\\nunzip -q DOTAv1.zip -d data/detection_obb\
+    \ && \\\nrm DOTAv1.zip\n\nExpected structure:\n  data/detection_obb/DOTAv1/\n\
+    \    images/train/  (1411 .jpg files)\n    images/val/    (458 .jpg files)\n \
+    \   labels/train/  (1411 .txt files)\n    labels/val/    (458 .txt files)\n"
+  splits:
+    val:
+    - drop_dirs: 0
+      file: DOTAv1.zip
+      name: val
+DanceTrack:
+  description: DanceTrack multi-object tracking dataset
+  download_hint: Dataset is downloaded automatically into the ./data/dancetrack folder.
+    This is an already preprocessed dataset. See more details in the Data section
+    https://github.com/GerardMaggiolino/Deep-OC-SORT/tree/main?tab=readme-ov-file
+  splits:
+    val:
+    - drop_dirs: 0
+      file: dancetrack.zip
+      name: val
+DanceTrack_ReId:
+  description: DanceTrack ReID dataset generated from the DanceTrack Multiple Object
+    Tracking dataset.
+  download_hint: "Step 1: Download the DanceTrack dataset.\n\nGit LFS:\n  git clone\
+    \ https://huggingface.co/datasets/noahcao/dancetrack /tmp/dancetrack\n\nThen extract\
+    \ val part for reid models validation:\n  unzip -q /tmp/dancetrack/val.zip -d\
+    \ /tmp/dancetrack/\n\nThen extract train part for reid models calibration:\n \
+    \ unzip -q /tmp/dancetrack/train1.zip -d /tmp/dancetrack/\n\nStep 2: Generate\
+    \ the ReID dataset:\n  python ax_datasets/generate_dancetrack_reid.py \\\n   \
+    \ --data_path /tmp/ \\\n    --save_path data/reid \\\n    --train_samples 1000\n\
+    \n  The script builds a ReID dataset from DanceTrack. It crops person boxes from\n\
+    \  the val sequences, scores each crop using visibility, aspect ratio, blur, and\n\
+    \  overlap penalties, then keeps the best-scoring query image per identity. The\n\
+    \  remaining crops are routed to the gallery split, with optional downsampling\n\
+    \  via the gallery stride. It also samples a fixed number of random train crops\n\
+    \  from the DanceTrack train split and saves them to bounding_box_train for\n\
+    \  calibration.\n"
+  splits:
+    val:
+    - drop_dirs: 0
+      file: dancetrack-reid.zip
+      name: val
+ImageNet:
+  description: ImageNet is a large-scale image dataset for image recognition.
+  download_hint: "To download the dataset, it is necessary to register at https://image-net.org/download-images.\n\
+    Then, please ensure that the files {split_files}\nare placed in the requested\
+    \ directory.\n\nLastly, execute the script 'inference.py' to initiate the inference\
+    \ process.\n\nFurther information on dataset downloading can be found here:\n\
+    \    https://pytorch.org/vision/main/generated/torchvision.datasets.ImageNet.html\n\
+    \    https://tensorflow.org/datasets/catalog/imagenet2012_subset\n"
+  splits:
+    subset:
+    - drop_dirs: 0
+      file: ILSVRC2012_devkit_t12.tar.gz
+    - check_files:
+      - readme_imagenet_subset.txt
+      drop_dirs: 0
+      file: imagenet_subset.zip
+    train:
+    - drop_dirs: 0
+      file: ILSVRC2012_devkit_t12.tar.gz
+    - check_files:
+      - train/n01443537
+      - train/n01518878/ILSVRC2012_val_00010594.JPEG
+      drop_dirs: 0
+      file: ILSVRC2012_img_train.tar
+      sub_dir: train
+    val:
+    - check_files:
+      - val/n01641577
+      - val/n01440764/ILSVRC2012_val_00003014.JPEG
+      drop_dirs: 0
+      file: ILSVRC2012_devkit_t12.tar.gz
+    - drop_dirs: 0
+      file: ILSVRC2012_img_val.tar
+      sub_dir: val
+MMLab-Cityscapes:
+  description: Cityscapes dataset for semantic segmentation
+  download_hint: 'Please ensure the dataset is correctly placed.
+
+    For detailed instructions, refer to the preparation guide at:
+
+    https://github.com/open-mmlab/mmsegmentation/blob/main/docs/en/user_guides/2_dataset_prepare.md
+
+    '
+  splits:
+    test:
+    - check_files:
+      - gtFine/test/munich/munich_000199_000019_gtFine_labelIds.png
+      - gtFine/test/bonn/bonn_000018_000019_gtFine_instanceIds.png
+      drop_dirs: 0
+      file: gtFine_test.zip
+    - check_files:
+      - leftImg8bit/test/munich/munich_000199_000019_leftImg8bit.png
+      - leftImg8bit/test/bonn/bonn_000014_000019_leftImg8bit.png
+      drop_dirs: 0
+      file: leftImg8bit_test.zip
+    val:
+    - check_files:
+      - gtFine/val/frankfurt/frankfurt_000000_001016_gtFine_polygons.json
+      - gtFine/val/frankfurt/frankfurt_000000_001016_gtFine_instanceIds.png
+      drop_dirs: 0
+      file: gtFine_val.zip
+    - check_files:
+      - leftImg8bit/val/lindau/lindau_000000_000019_leftImg8bit.png
+      - leftImg8bit/val/frankfurt/frankfurt_000001_000538_leftImg8bit.png
+      drop_dirs: 0
+      file: leftImg8bit_val.zip
+MSMT17ReIdDataset:
+  description: MSMT17 for person re-identification
+  download_hint: 'MSMT17 is a large-scale person re-identification dataset.
+
+    Please follow https://kaiyangzhou.github.io/deep-person-reid/datasets.html#msmt17-msmt17
+
+    to download and prepare the dataset. Please place it in the ./data/reid/msmt17
+    folder.
+
+    '
+  splits:
+    val:
+    - drop_dirs: 0
+      file: ReID_msmt17.zip
+      name: val
+WiderFace:
+  description: YOLO format WiderFace dataset for face detection
+  download_hint: "WiderFace is with Creative Common License (cc by-nc-nd).\nPlease\
+    \ prepare the dataset by following the instructions at the model source repository:\n\
+    https://github.com/biubug6/Pytorch_Retinaface?tab=readme-ov-file#data1\n\n Step\
+    \ 1: Download the organized dataset they used as in the \"Data1\" subsection.\n\
+    \ Step 2: Download the annotations from https://media.axelera.ai/artifacts/data/retinaface_gt_labels.zip\
+    \ and take the val/label.txt to the data/widerface/val folder.\n Step 3: Download\
+    \ widerface mat files from https://github.com/biubug6/Pytorch_Retinaface/tree/master/widerface_evaluate/ground_truth\
+    \ and place them in the data/widerface/wider_face_split folder.\n"
+  splits:
+    train:
+    - check_files:
+      - train/label.txt
+      - train/images/0--Parade/0_Parade_marchingband_1_5.jpg
+      drop_dirs: 1
+      file: widerface_train.zip
+    val:
+    - check_files:
+      - val/label.txt
+      - val/images/0--Parade/0_Parade_marchingband_1_20.jpg
+      - wider_face_split/wider_face_val.mat
+      - wider_face_split/wider_medium_val.mat
+      drop_dirs: 1
+      file: widerface_val.zip
